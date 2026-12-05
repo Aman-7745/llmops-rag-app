@@ -57,5 +57,5 @@ def load_and_clean_transcripts(original_dir: Path | str,
 if __name__ == "__main__":
     REPO_ROOT = Path(__file__).resolve().parent
 
-    load_and_clean_transcripts(REPO_ROOT / "transcripts",
+    load_and_clean_transcripts(REPO_ROOT / "data" / "raw",
                                REPO_ROOT / "data" / "processed")
