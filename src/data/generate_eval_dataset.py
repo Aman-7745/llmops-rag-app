@@ -13,10 +13,10 @@ from app.rag_workflow import graph
 
 
 
-#from config.parameter_config import params_config
+from config.parameter_config import params_config
 
 # load evaluation dataset params
-#evaluation_dataset_params = params_config.evaluation_dataset
+evaluation_dataset_params = params_config.evaluation_dataset
 #golden_dataset_params = params_config.golden_dataset
 
 
@@ -65,7 +65,7 @@ def generate_evaluation_dataset():
     eval_dataset.save_as(
         file_type="json",
         directory=EVALUATION_DATA_DIR,
-        file_name="evaluation_dataset_final",
+        file_name=evaluation_dataset_params.evaluation_dataset_filename,
         include_test_cases=True
     )
 
