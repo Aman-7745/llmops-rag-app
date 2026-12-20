@@ -15,7 +15,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 from config.parameter_config import params_config
 
-#load the evaluation params
+# load the evaluation params
 evaluation_params = params_config.evaluation
 async_params = evaluation_params.async_config
 display_params = evaluation_params.display_config
@@ -135,7 +135,7 @@ def evaluate_app():
 
     # define the dataset path
     ROOT_DIR = Path(__file__).resolve().parent.parent.parent.parent
-    DATASET_PATH = (ROOT_DIR / "data" / "evaluation" / "eval_dataset" / "evaluation_dataset_final.json")
+    DATASET_PATH = (ROOT_DIR / "data" / "evaluation" / "eval_dataset" / evaluation_dataset_params.evaluation_dataset_filename).with_suffix(".json")
 
     if DATASET_PATH.exists():
         # load the dataset
@@ -163,10 +163,11 @@ def evaluate_app():
                         contextual_relevancy,
                         answer_correctness,
                         simple_explanation],
-                        async_config=AsyncConfig(throttle_value=async_params.throttle_value,
-                                      max_concurrent=async_params.max_concurrent),
-                        display_config=DisplayConfig(results_folder=(ROOT_DIR / "reports" / display_params.results_dir).as_posix(),
-                        file_output_dir=(ROOT_DIR / "reports" / display_params.report_dir).as_posix())
+                async_config=AsyncConfig(throttle_value=async_params.throttle_value,
+                                        max_concurrent=async_params.max_concurrent),
+                display_config=DisplayConfig(results_folder=(ROOT_DIR / "reports" / display_params.results_dir).as_posix(),
+                                            file_type="md",
+                                            file_output_dir=(ROOT_DIR / "reports" / display_params.report_dir).as_posix())
         )
 
 

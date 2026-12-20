@@ -1,3 +1,5 @@
+# this is used to validate the pydantic which is defined in param.yaml file 
+
 import yaml
 from pathlib import Path
 from config.config_types import Params
@@ -12,6 +14,7 @@ PARAMS_PATH = ROOT_DIR / "params.yaml"
 def load_config(params_path: Path | str):
     with open(params_path, "r") as file:
         yaml_config = yaml.safe_load(file)
+        #pprint.pprint(yaml_config)
         
         # validate the params
         params_config = Params.model_validate(obj=yaml_config,
@@ -21,3 +24,4 @@ def load_config(params_path: Path | str):
 params_config = load_config(PARAMS_PATH)
 
 #pprint.pprint(params_config.model_dump)
+

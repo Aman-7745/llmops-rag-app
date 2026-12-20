@@ -1,3 +1,7 @@
+
+# this file is to define the schema for the pydantic
+
+
 from pydantic import BaseModel
 
 

@@ -10,22 +10,24 @@ from typing import TypedDict
 from langchain_core.output_parsers import StrOutputParser
 from pathlib import Path
 from dotenv import load_dotenv
+# load the api keys
+
+
 from langfuse import get_client
 from config.parameter_config import params_config
-
+load_dotenv()
 app_params = params_config.rag_app
 
 langfuse = get_client()
 system_prompt = langfuse.get_prompt(
     name = "rag_app_system_prompt",
     type = "text",
-    label = "app_params.prompt_label"
-)
+    label = app_params.prompt_label
+).prompt
 
 
 
-# load the api keys
-load_dotenv()
+
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 PROCESSED_TRANSCRIPTS_DIR = REPO_ROOT / "data" / "processed"
@@ -50,6 +52,11 @@ def upsert_documents(chunk_size: int, chunk_overlap: int):
     
     # load the docs
     docs = loader.load()
+    if not docs:
+        raise RuntimeError(
+            f"No source documents found in {PROCESSED_TRANSCRIPTS_DIR}. "
+            "Cannot build the RAG knowledge base."
+        )
 
     # chunk the text, sized in tokens (o200k_base matches the gpt-5 model family)
     # to mirror DeepEval's ContextConstructionConfig chunk sizing
@@ -59,6 +66,10 @@ def upsert_documents(chunk_size: int, chunk_overlap: int):
         chunk_overlap=chunk_overlap)
 
     chunks = chunker.split_documents(docs)
+    if not chunks:
+        raise RuntimeError(
+            f"No chunks were produced from documents in {PROCESSED_TRANSCRIPTS_DIR}."
+        )
 
 
     # vector store
@@ -84,6 +95,10 @@ def load_knowledge_base():
 
 if VECTOR_STORE_DIR.exists():
     vs = load_knowledge_base()
+    # The directory can exist even when the Chroma collection is empty.
+    # Populate that collection so retrieval does not silently return no context.
+    if vs._collection.count() == 0:
+        vs = upsert_documents(chunk_size, chunk_overlap)
 else:
     vs = upsert_documents(chunk_size, chunk_overlap)
 

@@ -17,7 +17,7 @@ from config.parameter_config import params_config
 
 # load evaluation dataset params
 evaluation_dataset_params = params_config.evaluation_dataset
-#golden_dataset_params = params_config.golden_dataset
+golden_dataset_params = params_config.golden_dataset
 
 
 # load the api keys
@@ -38,7 +38,7 @@ def generate_evaluation_dataset():
     # create paths
     ROOT_DIR = Path(__file__).resolve().parent.parent.parent
 
-    GOLDENS_PATH = ROOT_DIR / "data" / "evaluation" / "goldens" / "golden_dataset_final.json"
+    GOLDENS_PATH = (ROOT_DIR / "data" / "evaluation" / "goldens" / golden_dataset_params.golden_dataset_filename).with_suffix(".json")
     EVALUATION_DATA_DIR = ROOT_DIR / "data" / "evaluation" / "eval_dataset"
 
     # create dir

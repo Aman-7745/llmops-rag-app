@@ -1,7 +1,7 @@
 # Application parameters
 rag_app:
   prompt_label: latest
-  llm: gpt-5-mini
+  llm: gpt-5.4-mini
   embedding_model: text-embedding-3-small
   embedding_dimensions: 1024
   chunk_size: 300
@@ -11,7 +11,7 @@ rag_app:
   search_type: similarity
   k: 3
   contextual_compression: false
-  compression_llm: gpt-5-mini
+  compression_llm: gpt-5.4-mini
 
 # Golden dataset
 golden_dataset:
@@ -21,7 +21,7 @@ golden_dataset:
   filtration_config:
     filtration_threshold: 0.6
     max_quality_retries: 2
-    filtration_critic_model: gpt-5-mini
+    filtration_critic_model: gpt-5.4-mini
   evolution_config:
     num_evolutions: 2
     evolutions:
@@ -46,7 +46,7 @@ evaluation:
   judge_llm: gpt-5.4-mini
   async_config:
     throttle_value: 3
-    max_concurrent: 5
+    max_concurrent: 2
   display_config:
     results_dir: evaluation_results
     report_dir: evaluation_report
