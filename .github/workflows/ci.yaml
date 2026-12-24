@@ -12,7 +12,7 @@ on:
   push:
     branches: [main]
     paths:
-      - params.yaml
+      - "**"
   workflow_dispatch: # Allow manually to trigger the pipeline
 
 # The later stages mutate shared MLflow `stage` tags on DagsHub, so never let
@@ -55,9 +55,6 @@ jobs:
 
       - name: Install dependencies
         run: uv sync --frozen
-
-      - name: Rebuild vector store against current params.yaml
-        run: uv run src/experiment/ci_rebuild_vector_store.py
 
       - name: Run experiment pipeline
         run: uv run python src/experiment/execute_experiment_pipeline.py
