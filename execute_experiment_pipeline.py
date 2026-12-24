@@ -10,7 +10,7 @@ import mlflow
 import logging
 from logging import INFO
 import dagshub
-from mlflow_utils import log_run_info
+from utils.mlflow_utils import log_run_info
 
 # laod the api keys
 load_dotenv()
@@ -189,7 +189,8 @@ if __name__ == "__main__":
     # set tag for the run
 
         mlflow.set_tag("stage","baseline")
-        mlflow.set_tag("phase","noise_threshold")
+        #mlflow.set_tag("phase","noise_threshold")
+        mlflow.set_tag("phase", "historical_threshold")
 
 
     # extract info from run

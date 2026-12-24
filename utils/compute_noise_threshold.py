@@ -1,31 +1,32 @@
 import dagshub
 import mlflow
-from mlflow_utils import get_metrics_from_runs
+from utils.mlflow_utils import get_metrics_from_runs
 import numpy as np
 from pathlib import Path
 import json
 
-ROOT_DIR = Path(__file__).parent
+ROOT_DIR = Path(__file__).resolve().parent.parent
 THRESH_PATH = ROOT_DIR / "thresholds.json"
 
 def save_thresholds(json_path, stds):
-    if json_path.exists():
+    thresholds = {}
+    if json_path.exists() and json_path.stat().st_size > 0:
         with open(json_path, "r") as file:
             thresholds = json.load(file)
-            noise_thresholds = thresholds.get("noise_thresholds")
-            historical_thresholds = thresholds.get("historical_thresholds")
-            
 
-    new_thresholds = {}
-    new_thresholds["noise_threshold"] = stds
-    new_thresholds["historical_thresholds"] = historical_thresholds
-        
+    # Preserve any existing threshold types and replace only noise thresholds.
+    thresholds["noise_thresholds"] = stds
     with open(json_path, "w") as file:
         json.dump(thresholds, file, indent=4)
         
 
 
 def calculate_noise_threshold(metrics: list[dict[str, float]]):
+    if len(metrics) < 2:
+        raise ValueError(
+            "At least two noise-threshold runs are required to calculate standard deviation."
+        )
+
     all_metrics = []
     
     for metric in metrics:
@@ -40,11 +41,12 @@ def calculate_noise_threshold(metrics: list[dict[str, float]]):
     return {key: val for key, val in zip(metric_names, stds)}
 
 # initialize dagshub and mlflow
-dagshub.init(repo_owner='himanshu1703', repo_name='llmops-rag-app', mlflow=True)
+dagshub.init(repo_owner='Aman-7745', repo_name='llmops-rag-app', mlflow=True)
+
     
 
 # set the tracking server
-mlflow.set_tracking_uri("https://dagshub.com/himanshu1703/llmops-rag-app.mlflow")
+mlflow.set_tracking_uri("https://dagshub.com/Aman-7745/llmops-rag-app.mlflow")
 
 experiment_id = mlflow.get_experiment_by_name("rag-app").experiment_id
 
@@ -54,4 +56,4 @@ all_metrics = get_metrics_from_runs(tag_name="noise_threshold",
 
 stds = calculate_noise_threshold(all_metrics)
 
-save_thresholds(THRESH_PATH, stds).py
+save_thresholds(THRESH_PATH, stds)

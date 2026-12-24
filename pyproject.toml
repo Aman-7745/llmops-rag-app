@@ -8,6 +8,14 @@ dependencies = [
     "chromadb>=1.5.9",
     "dagshub>=0.7.3",
     "deepeval>=4.3.7",
+    "guardrails-ai-bias-check>=0.3.1",
+    "guardrails-ai-detect-jailbreak>=0.1.6",
+    "guardrails-ai-gibberish-text>=0.0.2",
+    "guardrails-ai-guardrails-pii>=1.0.8",
+    "guardrails-ai-prompt-injection-detector>=0.0.2",
+    "guardrails-ai-provenance-embeddings>=0.0.2",
+    "guardrails-ai-redundant-sentences>=0.1.0",
+    "guardrails-ai-relevancy-evaluator>=0.1.0",
     "ipykernel>=7.4.0",
     "langchain>=1.5.2",
     "langchain-chroma>=1.2.0",
@@ -17,8 +25,9 @@ dependencies = [
     "langfuse>=5.3.0",
     "langgraph>=1.2.25",
     "mlflow>=3.18.0",
-    "openai>=3.62.2",
+    "openai>=2.0.0,<3.0.0",
     "python-dotenv>=1.2.4",
+    "torch>=2.2,<2.16",
 ]
 [build-system]
 requires = ["hatchling"]
