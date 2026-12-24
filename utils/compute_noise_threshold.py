@@ -5,28 +5,27 @@ import numpy as np
 from pathlib import Path
 import json
 
-ROOT_DIR = Path(__file__).resolve().parent.parent
+ROOT_DIR = Path(__file__).parent
 THRESH_PATH = ROOT_DIR / "thresholds.json"
 
 def save_thresholds(json_path, stds):
-    thresholds = {}
-    if json_path.exists() and json_path.stat().st_size > 0:
+    if json_path.exists():
         with open(json_path, "r") as file:
             thresholds = json.load(file)
+            noise_thresholds = thresholds.get("noise_thresholds")
+            historical_thresholds = thresholds.get("historical_thresholds")
+            
 
-    # Preserve any existing threshold types and replace only noise thresholds.
-    thresholds["noise_thresholds"] = stds
+    new_thresholds = {}
+    new_thresholds["noise_threshold"] = stds
+    new_thresholds["historical_thresholds"] = historical_thresholds
+        
     with open(json_path, "w") as file:
         json.dump(thresholds, file, indent=4)
         
 
 
 def calculate_noise_threshold(metrics: list[dict[str, float]]):
-    if len(metrics) < 2:
-        raise ValueError(
-            "At least two noise-threshold runs are required to calculate standard deviation."
-        )
-
     all_metrics = []
     
     for metric in metrics:
@@ -56,4 +55,4 @@ all_metrics = get_metrics_from_runs(tag_name="noise_threshold",
 
 stds = calculate_noise_threshold(all_metrics)
 
-save_thresholds(THRESH_PATH, stds)
+save_thresholds(THRESH_PATH, stds).py

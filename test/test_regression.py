@@ -9,7 +9,8 @@ from typing import Literal
 ROOT_DIR = Path(__file__).parent.parent
 historical_runs_json_path = ROOT_DIR / "historical_runs.json"
 threshold_values_path = ROOT_DIR / "thresholds.json"
-TARGET_STAGE = "baseline"
+# Regression is evaluated against the currently deployed champion.
+TARGET_STAGE = "champion"
 MULTIPLIER = 2
 def get_latest_runid(json_path: Path | str) -> str:
     if isinstance(json_path, str):

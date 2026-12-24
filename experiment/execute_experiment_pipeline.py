@@ -15,7 +15,8 @@ from utils.mlflow_utils import log_run_info
 # laod the api keys
 load_dotenv()
 
-ROOT_DIR = Path(__file__).parent
+# This script lives in <repo>/experiment/, so the project root is its parent.
+ROOT_DIR = Path(__file__).resolve().parent.parent
 
 
 def flatten_params(params_dict: dict) -> dict:
@@ -188,9 +189,13 @@ if __name__ == "__main__":
 
     # set tag for the run
 
-        mlflow.set_tag("stage","baseline")
         #mlflow.set_tag("phase","noise_threshold")
         mlflow.set_tag("phase", "historical_threshold")
+
+
+    # mark this run as the candidate for the regression / promotion gates
+        mlflow.set_tag("stage", "challenger")
+        logger.info("Run tagged stage=challenger")
 
 
     # extract info from run

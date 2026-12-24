@@ -9,7 +9,8 @@ from typing import Literal
 ROOT_DIR = Path(__file__).parent.parent
 historical_runs_json_path = ROOT_DIR / "utils" / "historical_runs.json"
 
-TARGET_STAGE = "baseline"
+# Promotion is evaluated against the currently deployed champion.
+TARGET_STAGE = "champion"
 
 
 def get_latest_runid(json_path: Path | str) -> str:
