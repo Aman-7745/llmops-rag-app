@@ -15,8 +15,9 @@ from utils.mlflow_utils import log_run_info
 # laod the api keys
 load_dotenv()
 
-# This script lives in <repo>/experiment/, so the project root is its parent.
-ROOT_DIR = Path(__file__).resolve().parent.parent
+# This script lives in <repo>/src/experiment/, so the project root is two
+# levels above ``src`` (three parents above this file).
+ROOT_DIR = Path(__file__).resolve().parents[2]
 
 
 def flatten_params(params_dict: dict) -> dict:
