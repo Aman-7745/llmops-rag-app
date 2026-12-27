@@ -12,7 +12,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "**"
+      - params.yaml
   workflow_dispatch: # Allow manually to trigger the pipeline
 
 # The later stages mutate shared MLflow `stage` tags on DagsHub, so never let

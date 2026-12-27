@@ -10,36 +10,13 @@ from guardrails.validators import (
     Validator,
 )
 from guardrails_ai.prompt_injection_detector import PromptInjectionDetector
-#from guardrails_ai.reading_time import ReadingTime
+
+from guardrails_ai.reading_time import ReadingTime
+#from guardrails_ai import ReadingTime
 from guardrails_ai.relevancy_evaluator import RelevancyEvaluator
 
 from langchain_openai import ChatOpenAI
 from langchain_core.prompts import PromptTemplate
-
-
-@register_validator(name="reading_time", data_type="string")
-class ReadingTime(Validator):
-    """Local replacement for the unavailable guardrails-ai ReadingTime package.
-
-    ``reading_time`` is the maximum estimated reading time in minutes, using
-    an average reading speed of 200 words per minute.
-    """
-
-    def __init__(self, reading_time: float = 3, on_fail: str | None = None):
-        super().__init__(on_fail=on_fail, reading_time=reading_time)
-        self.reading_time = reading_time
-
-    def _validate(self, value: str, metadata: dict) -> ValidationResult:
-        max_words = self.reading_time * 200
-        word_count = len(value.split())
-        if word_count <= max_words:
-            return PassResult()
-        return FailResult(
-            error_message=(
-                f"Response is approximately {word_count / 200:.1f} minutes long; "
-                f"maximum is {self.reading_time:g} minutes."
-            )
-        )
 
 
 
@@ -133,7 +110,7 @@ class LLMJailbreak(Validator):
         super().__init__(on_fail=on_fail, threshold=threshold)
         self.threshold = threshold
 
-        self.llm = ChatOpenAI(model="gpt-5.4-mini", temperature=0).with_structured_output(
+        self.llm = ChatOpenAI(model="gpt-5-mini", temperature=0).with_structured_output(
             schema=JailbreakResult
         )
         self.prompt = PromptTemplate.from_template(
@@ -197,7 +174,7 @@ class LLMPII(Validator):
         super().__init__(on_fail=on_fail, entities=entities)
         self.entities = entities
 
-        self.llm = ChatOpenAI(model="gpt-5.4-mini", temperature=0).with_structured_output(
+        self.llm = ChatOpenAI(model="gpt-5-mini", temperature=0).with_structured_output(
             schema=PIIResult
         )
         self.prompt = PromptTemplate.from_template(
@@ -265,7 +242,7 @@ async def validate_input(query: str) -> ValidationOutcome:
 # --- Layer 2: retrieval guardrails (retrieved context, before augmentation)
 
 retrieval_guard = AsyncGuard().use(
-    PromptInjectionDetector(llm_callable="gpt-5.4-mini", on_fail="exception")
+    PromptInjectionDetector(llm_callable="gpt-5-mini", on_fail="exception")
 )
 
 
@@ -277,7 +254,7 @@ async def validate_retrieval(context: str) -> ValidationOutcome:
 
 output_guard = AsyncGuard().use(
     ReadingTime(reading_time=3, on_fail="noop"),
-    RelevancyEvaluator(llm_callable="gpt-5.4-mini", on_fail="refrain"),
+    RelevancyEvaluator(llm_callable="gpt-5-mini", on_fail="refrain"),
 )
 
 

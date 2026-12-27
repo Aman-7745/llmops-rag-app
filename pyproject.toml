@@ -14,6 +14,7 @@ dependencies = [
     "guardrails-ai-guardrails-pii>=1.0.8",
     "guardrails-ai-prompt-injection-detector>=0.0.2",
     "guardrails-ai-provenance-embeddings>=0.0.2",
+    "guardrails-ai-reading-time>=0.1.0",
     "guardrails-ai-redundant-sentences>=0.1.0",
     "guardrails-ai-relevancy-evaluator>=0.1.0",
     "ipykernel>=7.4.0",
