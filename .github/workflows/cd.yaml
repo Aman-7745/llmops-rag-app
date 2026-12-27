@@ -110,7 +110,9 @@ jobs:
           set -euo pipefail
           mkdir -p bundle/scripts
           cp deploy/codedeploy/appspec.yml bundle/
-          cp deploy/codedeploy/docker-compose.yml bundle/
+          # The repository file uses an underscore; CodeDeploy receives the
+          # hyphenated filename expected by appspec.yml.
+          cp deploy/codedeploy/docker_compose.yml bundle/docker-compose.yml
           cp deploy/codedeploy/scripts/*.sh bundle/scripts/
           chmod +x bundle/scripts/*.sh
 
