@@ -4,7 +4,7 @@
 # new revision pulls fresh. Runs as root.
 set -euo pipefail
 
-APP_DIR=/opt/campusx-rag
+APP_DIR=/opt/rag
 
 [ -f "$APP_DIR/docker-compose.yml" ] || exit 0
 

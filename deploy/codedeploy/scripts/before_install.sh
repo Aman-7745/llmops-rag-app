@@ -5,7 +5,7 @@
 set -euo pipefail
 export DEBIAN_FRONTEND=noninteractive   # never stop for an apt prompt
 
-APP_DIR=/opt/campusx-rag
+APP_DIR=/opt/rag
 APP_USER=ubuntu
 
 # 1. Install Docker Engine
