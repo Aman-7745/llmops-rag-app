@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 
-from api.routers import chat, debug, health, vector_store
+from api.routers import chat, health, vector_store ,debug
 
 app = FastAPI(title="RAG App - Internal API")
 

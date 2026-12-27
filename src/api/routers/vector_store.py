@@ -1,16 +1,11 @@
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, HTTPException
 
-from api.schemas import ChunkCountResponse, TranscriptSyncResponse
-from api.security import require_admin_key
+from api.schemas import ChunkCountResponse
 
-router = APIRouter(
-    prefix="/internal/vector-store",
-    tags=["vector-store"],
-    dependencies=[Depends(require_admin_key)],
-)
+router = APIRouter(prefix="/vector-store", tags=["vector-store"])
 
 
-@router.get("/chunks/count", response_model=ChunkCountResponse)
+@router.get("/chunks", response_model=ChunkCountResponse)
 def chunk_count() -> ChunkCountResponse:
     try:
         from app.rag_workflow import app_params, vs
@@ -20,21 +15,3 @@ def chunk_count() -> ChunkCountResponse:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
 
     return ChunkCountResponse(collection=collection, count=count)
-
-
-@router.post("/transcripts/sync", response_model=TranscriptSyncResponse)
-def sync_transcripts() -> TranscriptSyncResponse:
-    try:
-        from app.vector_store import app_params, upsert_documents
-
-        result = upsert_documents(
-            chunk_size=app_params.chunk_size,
-            chunk_overlap=app_params.chunk_overlap,
-        )
-    except Exception as exc:
-        raise HTTPException(
-            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail=f"Transcript sync failed: {exc}",
-        ) from exc
-
-    return TranscriptSyncResponse(**result)
